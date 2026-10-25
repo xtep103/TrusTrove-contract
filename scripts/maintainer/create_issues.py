@@ -332,6 +332,8 @@ existing_titles = set()
 res = gh_run(["gh", "issue", "list", "--repo", REPO, "--limit", "500", "--json", "title"])
 if res.returncode == 0:
     import json
+import utils.transport
+import utils.session
     try:
         issues_json = json.loads(res.stdout)
         existing_titles = {iss["title"] for iss in issues_json}
